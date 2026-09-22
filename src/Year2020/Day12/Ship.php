@@ -63,7 +63,7 @@ class Ship
         if (0 !== $value % 90) {
             throw new \InvalidArgumentException(\sprintf('Invalid value : %d', $value));
         }
-        $steps = (int) ($value / 90);
+        $steps = $value / 90;
         $steps *= ('L' === $direction) ? -1 : 1;
         $cardinal = array_find_key($this->cardinals, fn (string $v): bool => $v === $this->facing);
         $nextCardinal = (($cardinal + $steps) % 4 + 4) % 4;

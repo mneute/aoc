@@ -19,7 +19,8 @@ final class Day13 extends AbstractPuzzle
                 ++$pairId;
                 $left = json_decode($line, true, flags: \JSON_THROW_ON_ERROR);
                 continue;
-            } elseif (2 === $modulo) {
+            }
+            if (2 === $modulo) {
                 continue;
             }
 

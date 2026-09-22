@@ -26,11 +26,9 @@ final class Day05 extends AbstractPuzzle
             $y1 = (int) $matches[2];
             $x2 = (int) $matches[3];
             $y2 = (int) $matches[4];
-
             if ($x1 === $x2) {
                 $start = min($y1, $y2);
                 $end = max($y1, $y2);
-
                 for ($y = $start; $y <= $end; ++$y) {
                     $this->grid1[$y][$x1] ??= 0;
                     ++$this->grid1[$y][$x1];
@@ -38,12 +36,12 @@ final class Day05 extends AbstractPuzzle
                     $this->grid2[$y][$x1] ??= 0;
                     ++$this->grid2[$y][$x1];
                 }
-
                 continue;
-            } elseif ($y1 === $y2) {
+            }
+
+            if ($y1 === $y2) {
                 $start = min($x1, $x2);
                 $end = max($x1, $x2);
-
                 for ($x = $start; $x <= $end; ++$x) {
                     $this->grid1[$y1][$x] ??= 0;
                     ++$this->grid1[$y1][$x];
@@ -51,7 +49,6 @@ final class Day05 extends AbstractPuzzle
                     $this->grid2[$y1][$x] ??= 0;
                     ++$this->grid2[$y1][$x];
                 }
-
                 continue;
             }
 

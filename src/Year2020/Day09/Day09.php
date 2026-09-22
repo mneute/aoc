@@ -77,10 +77,11 @@ final class Day09 extends AbstractPuzzle
             $sum = $value;
             for ($j = $index + 1; $j < $size; ++$j) {
                 $sum += $list[$j];
-
                 if ($number < $sum) {
                     continue 2;
-                } elseif ($number === $sum) {
+                }
+
+                if ($number === $sum) {
                     return \array_slice($list, $index, $j - $index + 1);
                 }
             }

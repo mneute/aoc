@@ -14,6 +14,8 @@ use function Castor\run;
 
 import(__DIR__);
 
+defined('CASTOR_USE_CHDIR') || define('CASTOR_USE_CHDIR', true);
+
 #[AsTask(description: 'Build the docker image')]
 function build(): void
 {

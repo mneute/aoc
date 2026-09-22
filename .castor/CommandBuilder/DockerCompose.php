@@ -81,20 +81,22 @@ final class DockerCompose implements CommandBuilderInterface
             '--rm',
             $this->container,
         ];
-
         if ($this->bash) {
             return [
                 ...$runCommand,
                 '/bin/bash',
             ];
-        } elseif ([] !== $this->puzzle) {
+        }
+        if ([] !== $this->puzzle) {
             return [
                 ...$runCommand,
                 'php',
                 'app.php',
                 ...$this->puzzle,
             ];
-        } elseif ([] !== $this->command) {
+        }
+
+        if ([] !== $this->command) {
             return [
                 ...$command,
                 'exec',

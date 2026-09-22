@@ -67,7 +67,7 @@ final class RunPuzzle extends Command
             ['Part 2' => $result->part2],
         );
 
-        $io->writeln(\sprintf(' %d ms - %.2F MiB', $event->getDuration(), $event->getMemory() >> 20));
+        $io->writeln(\sprintf(' %.1F ms - %.2F MiB', $event->getDuration(), $event->getMemory() >> 20));
 
         return self::SUCCESS;
     }

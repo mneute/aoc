@@ -5,12 +5,12 @@ WORKDIR /srv/app
 RUN mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 COPY ./php/docker-php-custom.ini "$PHP_INI_DIR/conf.d/"
 
-ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
-
-RUN install-php-extensions ds
-RUN apt update; \
-    apt install git zip -y; \
-    git config --global --add safe.directory /srv/app;
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+    set -eux; \
+    apt update; \
+    apt install -y git zip; \
+    git config --global --add safe.directory /srv/app; \
+    pie install php-ds/ext-ds
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY . /srv/app/

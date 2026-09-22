@@ -64,7 +64,8 @@ final class Day05 extends AbstractPuzzle
             if (2 === $range) return $start;
 
             return $this->getPosition($letters, $start, $start + $middle - 1);
-        } elseif (\in_array($letter, ['B', 'R'], true)) {
+        }
+        if (\in_array($letter, ['B', 'R'], true)) {
             if (2 === $range) return $end;
 
             return $this->getPosition($letters, $start + $middle, $end);

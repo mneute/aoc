@@ -40,7 +40,7 @@ final class Day02 extends AbstractPuzzle
         $length = \strlen((string) $input);
         if (1 === $length % 2) return false;
 
-        return (string) $input === str_repeat(substr((string) $input, 0, (int) ($length / 2)), 2);
+        return (string) $input === str_repeat(substr((string) $input, 0, $length / 2), 2);
     }
 
     private function hasRepeatedPattern(int $input): bool
@@ -53,7 +53,7 @@ final class Day02 extends AbstractPuzzle
             if (0 !== $totalLength % $currentLength) continue;
 
             $needle = substr($stringInput, 0, $currentLength);
-            if ($stringInput === str_repeat($needle, (int) ($totalLength / $currentLength))) return true;
+            if ($stringInput === str_repeat($needle, $totalLength / $currentLength)) return true;
         }
 
         return false;

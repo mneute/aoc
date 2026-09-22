@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\If_\CompleteMissingIfElseBracketRector;
 use Rector\Config\RectorConfig;
 
 return RectorConfig::configure()
@@ -12,7 +11,6 @@ return RectorConfig::configure()
     ])
     ->withSkip([
         __DIR__ . '/.castor/.castor.stub.php',
-        CompleteMissingIfElseBracketRector::class,
     ])
     ->withRootFiles()
     ->withPhpSets()

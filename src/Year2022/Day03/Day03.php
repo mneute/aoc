@@ -22,7 +22,7 @@ final class Day03 extends AbstractPuzzle
         foreach ($this->readFile() as $i => $line) {
             $length = \strlen($line);
             if (0 !== $length % 2) throw new \RuntimeException(\sprintf('Line %d has an odd number of characters', $i));
-            $halfLength = (int) ($length / 2);
+            $halfLength = $length / 2;
             \assert($halfLength > 0);
 
             [$left, $right] = str_split($line, $halfLength);
