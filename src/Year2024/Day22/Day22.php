@@ -36,6 +36,7 @@ final class Day22 extends AbstractPuzzle
         $secret = ($secret ^ ($secret << 6)) % self::PRUNE; // $secret * 64
         $secret = ($secret ^ ($secret >> 5)) % self::PRUNE; // $secret / 32
         $secret = ($secret ^ ($secret << 11)) % self::PRUNE; // $secret * 2048
+        \assert($secret >= 0);
 
         return $this->nextSecret($secret, $iterations - 1);
     }

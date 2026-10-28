@@ -10,7 +10,7 @@ RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin
     apt update; \
     apt install -y git zip; \
     git config --global --add safe.directory /srv/app; \
-    pie install php-ds/ext-ds
+    pie install php-ds/ext-ds:^1.8
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY . /srv/app/
