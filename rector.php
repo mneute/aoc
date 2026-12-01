@@ -21,6 +21,5 @@ return RectorConfig::configure()
         typeDeclarations: true,
         typeDeclarationDocblocks: true,
         privatization: true,
-        instanceOf: true,
     )
     ->withCache(__DIR__ . '/cache/rector');
