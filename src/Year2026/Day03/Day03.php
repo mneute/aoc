@@ -45,12 +45,12 @@ final class Day03 extends AbstractPuzzle
         $step = 1;
 
         while (($j + $step) < $this->mapSize) {
-            $coodinates = [
+            $coordinates = [
                 [$i, $j + $step],
                 [$i + $step, $j],
                 [$i + $step, $j + $step],
             ];
-            if (array_all($coodinates, $this->isTree(...))) ++$squares;
+            if (array_all($coordinates, $this->isTree(...))) ++$squares;
 
             ++$step;
         }
