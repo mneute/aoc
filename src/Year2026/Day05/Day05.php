@@ -16,7 +16,6 @@ final class Day05 extends AbstractPuzzle
     {
         $keys = $this->getFilePath()
             |> (static fn (string $path): string => file_get_contents($path) ?: throw new \RuntimeException('Cannot open file'))
-            |> trim(...)
             |> (static function (string $content): array {
                 preg_match_all('#\[([^\]]+)]#', $content, $matches, \PREG_PATTERN_ORDER);
 
@@ -39,6 +38,9 @@ final class Day05 extends AbstractPuzzle
         return new Result(array_sum($values), 0);
     }
 
+    /**
+     * @return \Closure(string): string
+     */
     private function convertInput(string $input): \Closure
     {
         if ('bksp' === $input) {
@@ -64,7 +66,7 @@ final class Day05 extends AbstractPuzzle
     }
 
     /**
-     * @param int<1, 10> $nbPresses
+     * @param int<1, 3> $nbPresses
      *
      * @return list<int>
      */
