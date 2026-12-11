@@ -6,6 +6,7 @@ namespace App\Year2026\Day05;
 
 use App\AbstractPuzzle;
 use App\Result;
+use Ds\Queue;
 
 final class Day05 extends AbstractPuzzle
 {
@@ -23,66 +24,95 @@ final class Day05 extends AbstractPuzzle
             });
 
         foreach ($keys as $key) {
-            $this->functions[$key] = $this->convertInput($key);
+            $this->functions[$key] = $this->getClosureForKey($key);
         }
 
-        $values = [];
-        foreach (range(1, 3) as $nbPresses) {
-            $values = array_merge(
-                $values,
-                $this->getAllPossibleValues('0', $nbPresses)
-            );
-        }
-        $values = array_values(array_unique($values));
-
-        return new Result(array_sum($values), 0);
+        return new Result(
+            $this->getSumOfAllPossibleValues(3),
+            $this->getSumOfAllPossibleValues(\PHP_INT_MAX)
+        );
     }
 
     /**
      * @return \Closure(string): string
      */
-    private function convertInput(string $input): \Closure
+    private function getClosureForKey(string $key): \Closure
     {
-        if ('bksp' === $input) {
-            return static fn (string $value): string => 1 === \strlen($value) ? '0' : substr($value, 0, -1);
+        if ('bksp' === $key) {
+            return static function (string $value): string {
+                $result = 1 === \strlen($value) ? '0' : substr($value, 0, -1);
+
+                return self::isTooLong($result) ? $value : $result;
+            };
         }
-        if ('oct' === $input) {
-            return static fn (string $value): string => decoct((int) $value);
+        if ('oct' === $key) {
+            return static function (string $value): string {
+                $result = decoct((int) $value);
+
+                return self::isTooLong($result) ? $value : $result;
+            };
         }
-        if (1 === preg_match('/(\d)->(\d)/', $input, $matches)) {
-            return static fn (string $value): string => str_replace($matches[1], $matches[2], $value);
+        if (1 === preg_match('/(\d)->(\d)/', $key, $matches)) {
+            return static function (string $value) use ($matches): string {
+                $result = str_replace($matches[1], $matches[2], $value);
+
+                return self::isTooLong($result) ? $value : $result;
+            };
         }
-        if (1 === preg_match('/\/(\d)/', $input, $matches)) {
-            return static fn (string $value): string => (string) (int) floor(((int) $value) / $matches[1]);
+        if (1 === preg_match('/\/(\d)/', $key, $matches)) {
+            return static function (string $value) use ($matches): string {
+                $result = (string) (int) floor(((int) $value) / $matches[1]);
+
+                return self::isTooLong($result) ? $value : $result;
+            };
         }
-        if (1 === preg_match('/\*(\d)/', $input, $matches)) {
-            return static fn (string $value): string => (string) (((int) $value) * $matches[1]);
+        if (1 === preg_match('/\*(\d)/', $key, $matches)) {
+            return static function (string $value) use ($matches): string {
+                $result = (string) (((int) $value) * $matches[1]);
+
+                return self::isTooLong($result) ? $value : $result;
+            };
         }
-        if (is_numeric($input)) {
-            return static fn (string $value): string => '0' === $value ? $input : $value . $input;
+        if (is_numeric($key)) {
+            return static function (string $value) use ($key): string {
+                $result = '0' === $value ? $key : $value . $key;
+
+                return self::isTooLong($result) ? $value : $result;
+            };
         }
 
-        throw new \InvalidArgumentException(\sprintf('Unknown input : %s', $input));
+        throw new \InvalidArgumentException(\sprintf('Unknown key : %s', $key));
     }
 
-    /**
-     * @param int<1, 3> $nbPresses
-     *
-     * @return list<int>
-     */
-    private function getAllPossibleValues(string $input, int $nbPresses): array
+    private function getSumOfAllPossibleValues(int $maxKeyPressed): int
     {
-        $values = [];
-        foreach ($this->functions as $closure) {
-            if (1 === $nbPresses) {
-                $values[] = $closure($input);
-            } else {
-                $values = $closure($input)
-                    |> (fn (string $v): array => $this->getAllPossibleValues($v, $nbPresses - 1))
-                    |> (static fn (array $v): array => array_merge($values, $v));
+        $possibleValues = [];
+
+        /** @var Queue<array{string, int}> $queue */
+        $queue = new Queue();
+        $queue->push(['0', 0]);
+
+        foreach ($queue as [$display, $keyPressed]) {
+            if ($keyPressed >= $maxKeyPressed) continue;
+
+            foreach ($this->functions as $function) {
+                $result = $function($display);
+                if (\in_array($result, $possibleValues, true)) continue;
+
+                $possibleValues[] = $result;
+                $queue->push([$result, $keyPressed + 1]);
             }
         }
 
-        return array_values(array_unique($values));
+        return array_reduce(
+            $possibleValues,
+            static fn (int $carry, string $value): int => $carry + ((int) $value),
+            0
+        );
+    }
+
+    private static function isTooLong(string $value): bool
+    {
+        return 4 < \strlen($value);
     }
 }
