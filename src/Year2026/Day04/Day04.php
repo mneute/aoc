@@ -31,9 +31,7 @@ final class Day04 extends AbstractPuzzle
 
         $length = \strlen($line);
         for ($i = 0; $i < $length; ++$i) {
-            if ('?' !== ($char = $line[$i])) {
-                $knownPositions[$char][] = $i;
-            }
+            if ('?' !== ($char = $line[$i])) $knownPositions[$char][] = $i;
         }
 
         if (\in_array(\count($knownPositions), [0, 1], true)) return 1;

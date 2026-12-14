@@ -10,7 +10,7 @@ use Ds\Queue;
 
 final class Day05 extends AbstractPuzzle
 {
-    /** @var array<string, \Closure> */
+    /** @var array<string, \Closure(string): string> */
     private array $functions = [];
 
     public function run(): Result
@@ -39,11 +39,7 @@ final class Day05 extends AbstractPuzzle
     private function getClosureForKey(string $key): \Closure
     {
         if ('bksp' === $key) {
-            return static function (string $value): string {
-                $result = 1 === \strlen($value) ? '0' : substr($value, 0, -1);
-
-                return self::isTooLong($result) ? $value : $result;
-            };
+            return static fn (string $value): string => 1 === \strlen($value) ? '0' : substr($value, 0, -1);
         }
         if ('oct' === $key) {
             return static function (string $value): string {
@@ -53,11 +49,7 @@ final class Day05 extends AbstractPuzzle
             };
         }
         if (1 === preg_match('/(\d)->(\d)/', $key, $matches)) {
-            return static function (string $value) use ($matches): string {
-                $result = str_replace($matches[1], $matches[2], $value);
-
-                return self::isTooLong($result) ? $value : $result;
-            };
+            return static fn (string $value): string => str_replace($matches[1], $matches[2], $value);
         }
         if (1 === preg_match('/\/(\d)/', $key, $matches)) {
             return static function (string $value) use ($matches): string {
@@ -84,28 +76,29 @@ final class Day05 extends AbstractPuzzle
         throw new \InvalidArgumentException(\sprintf('Unknown key : %s', $key));
     }
 
+    /**
+     * @param positive-int $maxKeyPressed
+     */
     private function getSumOfAllPossibleValues(int $maxKeyPressed): int
     {
-        $possibleValues = [];
+        $possibleValues = new SelfSortingArray();
 
         /** @var Queue<array{string, int}> $queue */
         $queue = new Queue();
         $queue->push(['0', 0]);
 
         foreach ($queue as [$display, $keyPressed]) {
-            if ($keyPressed >= $maxKeyPressed) continue;
-
             foreach ($this->functions as $function) {
                 $result = $function($display);
-                if (\in_array($result, $possibleValues, true)) continue;
+                if ($result === $display || $possibleValues->contains($result)) continue;
 
-                $possibleValues[] = $result;
-                $queue->push([$result, $keyPressed + 1]);
+                $possibleValues->insert($result);
+                if (($keyPressed + 1) < $maxKeyPressed) $queue->push([$result, $keyPressed + 1]);
             }
         }
 
         return array_reduce(
-            $possibleValues,
+            $possibleValues->toArray(),
             static fn (int $carry, string $value): int => $carry + ((int) $value),
             0
         );
