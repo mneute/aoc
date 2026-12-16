@@ -12,7 +12,7 @@ final class Day01 extends AbstractPuzzle
     public function run(): Result
     {
         $ids = [];
-        foreach ($this->readFile() as $line) {
+        foreach ($this->readFgile() as $line) {
             $id = (int) $line;
 
             $ids[$id] = ($ids[$id] ?? 0) + 1;
@@ -21,15 +21,16 @@ final class Day01 extends AbstractPuzzle
         $part1 = $part2 = 1;
         for ($i = 0; $i < 3; ++$i) {
             \assert([] !== $ids);
-            $valueMax = max($ids);
-            $valueMin = min($ids);
-            $idMax = array_find_key($ids, static fn (int $value): bool => $value === $valueMax) ?? throw new \LogicException(\sprintf('Cannot find value %d in array', $valueMax));
-            $idMin = array_find_key($ids, static fn (int $value): bool => $value === $valueMin) ?? throw new \LogicException(\sprintf('Cannot find value %d in array', $valueMin));
+            $countMax = max($ids);
+            $countMin = min($ids);
+
+            $idMax = array_search($countMax, $ids, true);
+            $idMin = array_search($countMin, $ids, true);
+            \assert(\is_int($idMax) && \is_int($idMin));
+            unset($ids[$idMax], $ids[$idMin]);
 
             $part1 *= $idMax;
             $part2 *= $idMin;
-
-            unset($ids[$idMax], $ids[$idMin]);
         }
 
         return new Result($part1, $part2);

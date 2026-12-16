@@ -40,7 +40,7 @@ abstract class AbstractPuzzle
 
         $i = 0;
         while (\is_string($line = fgets($file))) {
-            yield $i++ => trim($line, \PHP_EOL);
+            yield $i++ => rtrim($line, \PHP_EOL);
         }
 
         fclose($file);
